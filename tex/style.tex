@@ -1,0 +1,141 @@
+% Gotthold Eisenstein, Mathematical Papers, 1844-1852: layout, links and signs.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array,booktabs}
+\usepackage{graphicx,adjustbox,tikz}
+\usepackage[expansion=false,protrusion=true]{microtype}
+\usepackage{xurl,needspace,zref-abspage}
+
+% Colors
+\definecolor{Ink}{HTML}{182D3E}
+\definecolor{Slate}{HTML}{335767}
+\definecolor{Bronze}{HTML}{84542B}
+\colorlet{FlowRule}{Slate!42}
+
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+% ---- Links. Every name of a place begins with eis-; eis-o- is the original, eis-e- the English.
+\makeatletter
+\newcommand{\Link}[2]{\hyperlink{eis-#1}{\textcolor{Slate}{#2}}}
+\newcommand{\Ext}[2]{\href{#1}{\textcolor{Slate}{#2}}}
+\newcommand{\Target}[1]{\@ifundefined{eis@t@#1}{\global\@namedef{eis@t@#1}{1}\hypertarget{eis-#1}{}\zref@labelbyprops{eis-#1}{abspage}}{}}
+\newcommand{\PageFor}[1]{\zref@extractdefault{eis-#1}{abspage}{--}}
+
+% ---- The running head and the page numbers of the print in the margin
+\newmarks\FlowMarks
+\newcommand{\Side}{o}\newcommand{\OtherSide}{e}\newcommand{\LangName}{Original}\newcommand{\TwinName}{English}
+\newcommand{\CurPaper}{}\newcommand{\CurSource}{}
+\newcommand{\ReadingHead}{%
+  \begingroup\normalfont\footnotesize\sffamily
+  \edef\CurKey{\firstmarks\FlowMarks}\ifx\CurKey\@empty\edef\CurKey{\topmarks\FlowMarks}\fi
+  \vbox{\hbox to\textwidth{%
+    \hyperlink{eis-opening}{\color{Slate}\bfseries EISENSTEIN}\hspace{11pt}%
+    \textcolor{Ink}{\ifx\CurKey\@empty\else\csname eis@h@\CurKey\endcsname\fi}\hfil
+    \hyperlink{eis-contents}{\color{Slate}Contents}\quad\textcolor{Ink}{\LangName}%
+    \ifx\CurKey\@empty\else\enspace\hyperlink{eis-\OtherSide-\CurKey}{\color{Slate}\bfseries\TwinName\,\(\leftrightarrow\)}\fi
+    \makebox[32pt][r]{\color{Ink}\thepage}}\vskip4.4pt{\color{FlowRule}\hrule height .45pt}}\endgroup}
+\def\ps@readings{\let\@oddhead\ReadingHead\let\@evenhead\ReadingHead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\newcommand{\ReadBegin}{%
+  \newgeometry{left=23mm,right=23mm,top=26mm,bottom=20mm,headheight=16pt,headsep=11pt}%
+  \begingroup\pagestyle{readings}\raggedbottom
+  \def\baselinestretch{1.055}\normalsize
+  \setlength{\parskip}{1.2pt plus .2pt}%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}\setlength{\belowdisplayshortskip}{5pt plus 1pt}%
+  \@beginparpenalty=1000 \clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=5000
+  \interfootnotelinepenalty=350 \skip\footins=12pt plus 3pt minus 1pt
+  \renewcommand{\footnoterule}{\kern-4pt{\color{FlowRule}\hrule width .25\textwidth height .5pt}\kern3.5pt}%
+  \allowdisplaybreaks[1]\lineskiplimit=1pt\lineskip=2pt\ignorespaces}          % a line with a tall fraction keeps a little distance
+\newcommand{\ReadEnd}{\par\clearpage\endgroup\restoregeometry\pagestyle{empty}}
+% \Pg{27:89}: here p. 89 of volume 27 of Crelle's journal begins (B1850, B1852: Bericht of the Berlin Academy; L17: Liouville's journal, volume 17).
+% The number in the margin leads to the same page in the other language.
+\def\EIS@page#1:#2\@nil{#2}
+\newcommand{\Pg}[1]{%
+  \expandafter\protected@xdef\csname eis@h@#1\endcsname{\CurPaper\enspace/\enspace\CurSource}%
+  \ifhmode\def\TagLift{-9pt}\vadjust{\EIS@tag{#1}}\else\def\TagLift{4pt}\EIS@tag{#1}\nobreak\fi\ignorespaces}
+\newcommand{\EIS@tag}[1]{%
+  \vbox to0pt{\ifhmode\relax\fi\vskip\TagLift
+    \hbox to0pt{\hss\normalfont\sffamily\fontsize{7.5}{9}\selectfont\raisebox{9pt}[0pt][0pt]{\Target{\Side-#1}}%
+      \hyperlink{eis-\OtherSide-#1}{\textcolor{Slate}{\EIS@page#1\@nil}}\kern8pt}\vss}\marks\FlowMarks{#1}}
+
+% \PO{27:89}: the number 89, a link to p. 89 of volume 27 in the original; \PE the same in the English
+\newcommand{\PO}[1]{\hyperlink{eis-o-#1}{\textcolor{Slate}{\EIS@page#1\@nil}}}
+\newcommand{\PE}[1]{\hyperlink{eis-e-#1}{\textcolor{Slate}{\EIS@page#1\@nil}}}
+
+% ---- Titles and headings
+% \Paper{number}{number in the journal}{title}{author and place, as printed}{line below}{source}{volume for the head}{short title for the outline}
+\newcommand{\Paper}[8]{%
+  \par\Needspace{16\baselineskip}\addvspace{20pt}\nobreak\setcounter{footnote}{0}%
+  \gdef\CurPaper{#1}\gdef\CurSource{#7}%
+  \Target{\Side-#1}\bookmark[dest=eis-\Side-#1,level=1]{#1. #8}%
+  {\centering{\large\bfseries\color{Bronze}#1\par}\vspace{.45em}{\Large\bfseries #3\par}%
+   \if\relax\detokenize{#4}\relax\else\vspace{.5em}{\normalsize #4\par}\fi
+   \if\relax\detokenize{#5}\relax\else\vspace{.35em}{\small #5\par}\fi
+   \vspace{.5em}{\small\itshape #6\par}}%
+  \nobreak\vskip1.1em\relax\@afterindentfalse\@afterheading\ignorespaces}
+\newcounter{eissec}
+% \Sec{heading}{short form for the outline}; \Sub{heading}: Lehrsatz, Beweis and the like
+\newif\ifEIS@keep \newcommand{\Keep}{\global\EIS@keeptrue}          % \Keep before a heading: no end of the page in front of it
+\newcommand{\EIS@room}[1]{\par\ifEIS@keep\nobreak\global\EIS@keepfalse\else\Needspace{#1\baselineskip}\fi}
+\newcommand{\EIS@head}[3]{{\centering\interlinepenalty=10000 \let\EIS@cr\\\def\\{\EIS@cr*}#1#2\par}\nobreak\vskip#3\relax\@afterindentfalse\@afterheading\ignorespaces}          % centered; the paragraph below begins without an indent
+\newcommand{\Sec}[2]{\EIS@room{5}\addvspace{1.25em}\stepcounter{eissec}\Target{sec-\arabic{eissec}}\bookmark[dest=eis-sec-\arabic{eissec},level=2]{#2}\EIS@head{\bfseries}{#1}{.6em}}
+\newcommand{\Sub}[1]{\EIS@room{4}\addvspace{.95em}\EIS@head{\itshape}{#1}{.45em}}
+\newcommand{\Heading}[1]{\EIS@room{4}\addvspace{.95em}\EIS@head{}{#1}{.45em}}
+\newcommand{\EISrule}{\par\nobreak\addvspace{.9em}{\centering\rule{.24\linewidth}{.45pt}\par}\addvspace{.9em}}
+\newcommand{\Closing}[1]{\par\nobreak\smallskip\noindent\hspace*{3.1em}#1\par}          % place and date
+\newcommand{\Signed}[1]{\par\nobreak\noindent\hfill#1\hspace*{3.1em}\par}
+\newcommand{\DTitle}[2]{\noindent{\sffamily\small\color{Bronze}\textls[125]{#1}\par}\vspace{6pt}{\huge\color{Ink}#2\par}\vspace{9pt}{\color{Bronze}\hrule height .55pt}\vspace{11pt}}
+\newcommand{\DSub}[1]{\par\addvspace{11pt}\noindent{\sffamily\bfseries\color{Slate}#1\par}\nobreak}
+\newcommand{\DReturn}{{\small\sffamily\Link{opening}{Title}\quad\Link{contents}{Contents}\quad\Link{notation}{Notation}\quad\Link{glossary}{Glossary}\quad\Link{symbols}{Symbols}\quad\Link{misprints}{Misprints}}}
+
+% ---- A note to a formula or a table: its text stands just before the formula, its number inside
+\newcommand{\NoteText}[1]{\stepcounter{footnote}\footnotetext{#1}}
+\newcommand{\NoteMark}{\footnotemark[\value{footnote}]}
+
+% ---- The language whose rules divide the words at the end of a line: german, french or latin in the originals. The English follows the format's own rules.
+\newcommand{\EIShyph}[1]{\ifcsname l@#1\endcsname\language\csname l@#1\endcsname\relax\lefthyphenmin=2\relax\righthyphenmin=2\relax\fi\ignorespaces}
+
+% ---- Misprints of the print. The circle in the text leads to the list, the list leads back to both texts.
+\newcommand{\Ring}{\textcolor{Bronze}{\raisebox{.72ex}{\scalebox{.62}{$\circ$}}}}
+\newcommand{\Sic}[1]{\mbox{\raisebox{14pt}[0pt][0pt]{\hypertarget{eis-\Side-sic-#1}{}}\hyperlink{eis-mis-#1}{\Ring}}}
+
+% ---- Signs of the print
+\newcommand{\EISsum}{\mathop{\varSigma}}
+\newcommand{\EISprod}{\mathop{\varPi}}
+\newcommand{\pdot}{\mathbin{.}}                             % the point of multiplication
+\newcommand{\EISleg}[2]{\left(\frac{#1}{#2}\right)}           % the symbol of Legendre and Jacobi
+% \EISbiq{a}{b}: the biquadratic symbol of paper E22, square brackets with a double line
+\newcommand{\EIS@dbl}[2]{\setbox0=\hbox{$\mathsurround=0pt#1\genfrac{}{}{0pt}{}#2$}\hbox{\rlap{\kern\nulldelimiterspace$\mathsurround=0pt#1\vcenter{\hrule width\dimexpr\wd0-2\nulldelimiterspace\relax height.35pt\kern.76pt\hrule height.35pt}$}\box0}}
+\newcommand{\EISbiq}[2]{\left[\mathpalette\EIS@dbl{{#1}{#2}}\right]}
+\newcommand{\EISdots}[1]{\ifmmode\mathinner{\EIS@dots{#1}}\else\EIS@dots{#1}\fi}          % \EISdots{4}: four points
+\newcommand{\EIS@dots}[1]{\count@=#1\relax\loop\ifnum\count@>0 .\kern.18em\advance\count@ by-1\repeat}
+\newcommand{\EISdotline}{\relax\ifmmode\text{\cleaders\hbox to1em{\hss.\hss}\hskip.4\linewidth}\else\leavevmode\cleaders\hbox to1em{\hss.\hss}\hskip.8\linewidth\relax\fi}
+\newcommand{\EISleaders}{\ifmmode\text{\dotfill}\else\dotfill\fi}
+\newcommand{\EISeqgt}{\mathrel{\vcenter{\offinterlineskip\hbox{$=$}\vskip1pt\hbox{$>$}}}}          % = over >
+% A table: it begins and ends a line of its own outside formulas
+\newcommand{\EIStabstart}{\relax\ifmmode\else\ifinner\else\ifhmode\par\fi\noindent\fi\fi}
+\newcommand{\EIStabend}{\relax\ifmmode\else\ifinner\else\par\noindent\ignorespaces\fi\fi}
+% \EISform{8}{a,&a',&a''\\b,&b',&b''}: a ternary form and below it its number of transformations, delta = 8
+\newcommand{\EISform}[2]{\mathord{\setbox0=\hbox{$\displaystyle\underset{\delta=#1}{\begin{pmatrix}#2\end{pmatrix}}$}\ht0=\dimexpr\ht0+2pt\relax\dp0=\dimexpr\dp0+3pt\relax\box0}}
+\newenvironment{EIStable}[1][]{\par#1\addvspace{.6em}\centering}{\par\addvspace{.6em}}
+% Continued fractions in full size: \CFstep{numerator}{first terms of the denominator}{the fraction that follows}, \CFend{numerator}{denominator}
+\newbox\CFNum \newbox\CFLead \newbox\CFTail
+\newdimen\CFWidth \newdimen\CFExtra
+\newcommand{\CFstep}[3]{\begingroup
+  \setbox\CFNum=\hbox{$\displaystyle #1$}%
+  \setbox\CFLead=\hbox{$\displaystyle #2{}$}%
+  \setbox\CFTail=\hbox{$\displaystyle #3$}%
+  \CFWidth=\dimexpr\wd\CFLead+.85em\relax
+  \ifdim\CFWidth<\dimexpr\wd\CFNum+.55em\relax
+    \CFWidth=\dimexpr\wd\CFNum+.55em\relax\fi
+  \CFExtra=\dimexpr\wd\CFLead+\wd\CFTail-\CFWidth\relax
+  \dfrac{\hbox to\CFWidth{\hfil\box\CFNum\hfil}}%
+        {\hbox to\CFWidth{\box\CFLead\rlap{\box\CFTail}\hss}}%
+  \ifdim\CFExtra>0pt\kern\CFExtra\fi
+  \endgroup}
+\newcommand{\CFend}[2]{\dfrac{\displaystyle #1}{\displaystyle #2}}
+\newcommand{\CFlabel}[1]{\rlap{\hspace{5.7em}\(,\)\hspace{6em}#1}}
+\makeatother

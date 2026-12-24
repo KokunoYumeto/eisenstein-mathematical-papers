@@ -1,208 +1,49 @@
-\documentclass[11pt,leqno,openany]{book}
-\usepackage[a4paper,left=2.4cm,right=3.7cm,top=2.4cm,bottom=2.6cm,marginparwidth=1.65cm,marginparsep=0.4cm]{geometry}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{array}
-\usepackage{microtype}   % \textls
-\usepackage{tikz}
-\DeclareUnicodeCharacter{017F}{\textlongs}
-\providecommand{\textlongs}{\char"0C\relax}
-\newcommand{\EISPage}[3]{\par\noindent\marginpar{\footnotesize #1~#2, #3}\ignorespaces}
-\newcommand{\EISHead}[2]{\par\noindent{\small #2\hfill #1}\par\medskip}
-\newcommand{\EISSig}[2]{\par\medskip\noindent{\scriptsize #1\hfill #2}\par}
-\newcommand{\EISFootnote}[2]{\ifmmode\text{\footnotemark}\else\footnotemark\fi\footnotetext{\textsuperscript{#1}\ #2}}
-\newcommand{\EISFootnoteCont}[1]{\par\smallskip\noindent{\footnotesize #1}\par}
-\newcommand{\EISRule}{\par\smallskip\centerline{\rule{0.25\linewidth}{0.4pt}}\smallskip}
-\newcommand{\EISsum}{\mathop{\varSigma}}
-\newcommand{\EISprod}{\mathop{\varPi}}
-\newcommand{\EISleg}[2]{\left(\frac{#1}{#2}\right)}
-\newcommand{\pdot}{\mathbin{.}}
-\makeatletter
-\newcommand{\EISdots}[1]{\ifmmode\mathinner{\EIS@dots{#1}}\else\EIS@dots{#1}\fi}
-\newcommand{\EIS@dots}[1]{\count@=#1\relax\loop\ifnum\count@>0 .\kern0.18em\advance\count@ by -1\repeat}
-\makeatother
-\newcommand{\EISdotline}{\leavevmode\cleaders\hbox to 1em{\hss.\hss}\hskip 0.8\linewidth\relax}
-\newcommand{\EISleaders}{\ifmmode\text{\dotfill}\else\dotfill\fi}
-\newcommand{\SourceUncertain}[2]{\ifmmode {{#1}^{\dagger}}\else #1\textsuperscript{\dag}\fi}
-\providecommand{\eqqgtr}{\mathrel{\vcenter{\offinterlineskip\hbox{$=$}\vskip1pt\hbox{$>$}}}}
-\usepackage{adjustbox}
-\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
-\ifdefined\pdftrailerid\pdftrailerid{}\fi
-\IfFileExists{lgrenc.def}{\usepackage[LGR,T1]{fontenc}\usepackage{textalpha}}{%% no Greek fonts: Greek printed without accents
-\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
-\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
-\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
-\DeclareUnicodeCharacter{03A7}{X}
-\DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
-\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
-\DeclareUnicodeCharacter{03AC}{\ensuremath{\alpha}}
-\DeclareUnicodeCharacter{03AD}{\ensuremath{\epsilon}}
-\DeclareUnicodeCharacter{03AE}{\ensuremath{\eta}}
-\DeclareUnicodeCharacter{03AF}{\ensuremath{\iota}}
-\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
-\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
-\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
-\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
-\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
-\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
-\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
-\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
-\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
-\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
-\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
-\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
-\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
-\DeclareUnicodeCharacter{03BF}{\ensuremath{\o}}
-\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
-\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
-\DeclareUnicodeCharacter{03C2}{\ensuremath{\varsigma}}
-\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
-\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
-\DeclareUnicodeCharacter{03C5}{\ensuremath{\upsilon}}
-\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
-\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
-\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
-\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
-\DeclareUnicodeCharacter{03CC}{\ensuremath{\o}}
-\DeclareUnicodeCharacter{03CE}{\ensuremath{\omega}}
-\DeclareUnicodeCharacter{1F00}{\ensuremath{\alpha}}
-\DeclareUnicodeCharacter{1F04}{\ensuremath{\alpha}}
-\DeclareUnicodeCharacter{1F08}{A}
-\DeclareUnicodeCharacter{1F10}{\ensuremath{\epsilon}}
-\DeclareUnicodeCharacter{1F24}{\ensuremath{\eta}}
-\DeclareUnicodeCharacter{1F34}{\ensuremath{\iota}}
-\DeclareUnicodeCharacter{1F36}{\ensuremath{\iota}}
-\DeclareUnicodeCharacter{1F41}{\ensuremath{\o}}
-\DeclareUnicodeCharacter{1F45}{\ensuremath{\o}}
-\DeclareUnicodeCharacter{1F50}{\ensuremath{\upsilon}}
-\DeclareUnicodeCharacter{1F54}{\ensuremath{\upsilon}}
-\DeclareUnicodeCharacter{1F65}{\ensuremath{\omega}}
-\DeclareUnicodeCharacter{1F70}{\ensuremath{\alpha}}
-\DeclareUnicodeCharacter{1F7A}{\ensuremath{\upsilon}}
-\DeclareUnicodeCharacter{1FC6}{\ensuremath{\eta}}
-\DeclareUnicodeCharacter{1FD6}{\ensuremath{\iota}}}
-\usepackage{enumitem}
-\usepackage{needspace}
-\newcommand{\EISreserve}[3]{%
-  \ifcsname eisreserve@#1:#2:#3\endcsname
-    \csname eisreserve@#1:#2:#3\endcsname
-  \else
-    \Needspace{5\baselineskip}%
-  \fi}
-\expandafter\def\csname eisreserve@Crelle:27:276\endcsname{\Needspace{.77\textheight}}
-\expandafter\def\csname eisreserve@Crelle:30:352\endcsname{\Needspace{.87\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:152\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:158\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:160\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:161\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:162\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:163\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:164\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:168\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:228\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:232\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:234\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:235\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:240\endcsname{\Needspace{.57\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:169\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:170\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:171\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:172\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:173\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:174\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:175\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:176\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:177\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:178\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:179\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:180\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:181\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:182\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:183\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:184\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:185\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:186\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:187\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:188\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Crelle:41:189\endcsname{\Needspace{.72\textheight}}
-\expandafter\def\csname eisreserve@Bericht:1852:388\endcsname{\Needspace{.74\textheight}}
-\expandafter\def\csname eisreserve@Bericht:1852:389\endcsname{\Needspace{.74\textheight}}
-\expandafter\def\csname eisreserve@Ber:1852:388\endcsname{\Needspace{.74\textheight}}
-\expandafter\def\csname eisreserve@Ber:1852:389\endcsname{\Needspace{.74\textheight}}
-
-\usepackage{lmodern}
-\usepackage[latin,french,ngerman,english,shorthands=off]{babel}
-\usepackage{zref-abspage}
-\usepackage{booktabs}
-\usepackage{url}
-\usepackage[unicode=true,hypertexnames=false,hyperfootnotes=false,bookmarksopen=true,bookmarksopenlevel=1,pdfpagemode=UseOutlines,colorlinks=true]{hyperref}
+% Gotthold Eisenstein, Mathematical Papers, 1844-1852. Compile main.tex with pdfLaTeX, three or four times, until the references settle.
+\documentclass[11pt,leqno]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\input{style.tex}
+\usepackage[unicode,bookmarksopen=true,bookmarksnumbered=false,colorlinks=true,linkcolor=Slate,urlcolor=Slate,plainpages=false,pdfpagelabels,hypertexnames=false,hyperfootnotes=false,pageanchor=false,pdfpagemode=UseOutlines,bookmarksopenlevel=0]{hyperref}
 \usepackage{bookmark}
-\definecolor{navy}{HTML}{153D5A}
-\definecolor{slate}{HTML}{41576B}
-\definecolor{oxide}{HTML}{904B36}
-\hypersetup{linkcolor=navy,urlcolor=navy,citecolor=navy,pdftitle={Gotthold Eisenstein, Mathematical Papers 1844–1852. Original texts with an English AI translation},pdfauthor={Gotthold Eisenstein, Friedrich Julius Richelot and the contributors credited in the text},pdfsubject={First printings, with an AI transcription and English translation},pdfkeywords={Eisenstein, reciprocity, forms, elliptic functions, number theory}}
-
-\DeclareUnicodeCharacter{017F}{s}
-\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}\DeclareUnicodeCharacter{2266}{\ensuremath{\leqq}}\DeclareUnicodeCharacter{2267}{\ensuremath{\geqq}}
-\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}\DeclareUnicodeCharacter{2276}{\ensuremath{\lessgtr}}
-\DeclareUnicodeCharacter{2277}{\ensuremath{\gtrless}}\DeclareUnicodeCharacter{2213}{\ensuremath{\mp}}\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
-\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}\DeclareUnicodeCharacter{2211}{\ensuremath{\Sigma}}
-\DeclareUnicodeCharacter{220F}{\ensuremath{\Pi}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
-\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
-\DeclareUnicodeCharacter{2020}{\textdagger}
-\setlength{\emergencystretch}{6em}
-\tolerance=2000
-\newcommand{\EIStabstart}{\relax\ifmmode\else\ifinner\else\ifhmode\par\fi\noindent\fi\fi}
-\newcommand{\EIStabend}{\relax\ifmmode\else\ifinner\else\par\noindent\ignorespaces\fi\fi}
-\newcommand{\EISwide}[1]{\fontsize{#1}{13.6}\selectfont}
-\AtBeginDocument{\renewcommand{\EISdotline}{\relax\ifmmode\text{\cleaders\hbox to 1em{\hss.\hss}\hskip 0.4\linewidth}\else\leavevmode\cleaders\hbox to 1em{\hss.\hss}\hskip 0.8\linewidth\relax\fi}}
-\allowdisplaybreaks
-\makeatletter
-\renewcommand{\EISHead}[2]{}
-\renewcommand{\EISSig}[2]{}
-\newcommand{\EISfnlist}{}
-\newcommand{\EISfnitem}[2]{\noindent\ifx\relax#1\relax\else#1\ \fi#2\par}
-\newcommand{\EISflushfn}{\ifx\EISfnlist\@empty\else\par\nobreak\vspace{3pt}\noindent\rule{0.25\linewidth}{0.4pt}\par\nobreak{\footnotesize\EISfnlist\par}\gdef\EISfnlist{}\fi}
-\renewcommand{\EISFootnote}[2]{\ifmmode\text{\textsuperscript{#1}}\else\textsuperscript{#1}\fi\ifmeasuring@\else\g@addto@macro\EISfnlist{\EISfnitem{#1}{#2}}\fi}
-\renewcommand{\EISFootnoteCont}[1]{\let\EIS@tmp\EISfnlist\gdef\EISfnlist{\EISfnitem{}{#1}}\expandafter\g@addto@macro\expandafter\EISfnlist\expandafter{\EIS@tmp}}
-\renewcommand{\EISPage}[3]{\EISflushfn\par\EISreserve{#1}{#2}{#3}\noindent\marginpar{\raggedright\scriptsize\textsf{#1\\#2, #3}}\ignorespaces}
-\newcommand{\EISChapter}[3]{\chapter*{#1.\ #2}\addcontentsline{toc}{chapter}{#1.\ #2}\markboth{#1}{#1}\noindent{\small\textit{#3}}\par\medskip}
-\newcommand{\EISNote}[1]{\noindent{\small #1}\par\medskip}
-\makeatother
-\makeatletter
-\newcommand{\registerpage}[1]{\phantomsection\hypertarget{#1}{}\zref@labelbyprops{#1}{abspage}}
-\newcommand{\pdfpg}[1]{\zref@extractdefault{#1}{abspage}{0}}
-\makeatother
-\newcommand{\tgt}[3]{\registerpage{#1}\bookmark[dest=#1,level=#2]{#3}}
-\newcommand{\partline}[3]{\par\noindent\hyperlink{#1}{\makebox[2.6cm][l]{\sffamily\small\bfseries #2}\textit{#3}}\hfill\hyperlink{#1}{\pdfpg{#1}}\par\smallskip}
-\newcommand{\eislabel}[1]{{\sffamily\small\bfseries\color{oxide}\textls[115]{#1}}}
-\newcommand{\opening}[1]{\par\noindent{\color{navy}\Huge\bfseries #1}\par\medskip}
-\newcommand{\siderule}{\par\noindent{\color{oxide}\rule{\linewidth}{0.7pt}}\par}
-\newcommand{\subhead}[1]{\par\medskip\noindent{\color{navy}\large\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
-\newcommand{\synopsis}[2]{\par\noindent\makebox[.11\linewidth][l]{\normalfont\sffamily\small\color{oxide}#1}\parbox[t]{.66\linewidth}{\raggedright\hyperlink{en-#1}{#2}}\hfill\makebox[.087\linewidth][r]{\hyperlink{orig-#1}{\pdfpg{orig-#1}}}\makebox[.10\linewidth][r]{\hyperlink{en-#1}{\pdfpg{en-#1}}}\par\vspace{7pt}}
-\newcommand{\startcontents}[2]{\clearpage\thispagestyle{plain}\tgt{contents-#1}{0}{Contents, #2}\eislabel{PAPERS AND LETTERS}\par\medskip\opening{Contents\hfill\large #2}
-{\small\noindent The columns give PDF pages. Select a number to open the corresponding text.\par}
-\bigskip\noindent{\sffamily\footnotesize\color{slate}\makebox[.11\linewidth][l]{Item}Subject\hfill Original\quad English}\siderule\smallskip}
-\newcounter{eisleaf}
-\newcommand{\twinsource}[5]{\hypertarget{#1-source-#3}{}\marginpar{\raggedright\scriptsize\sffamily\hyperlink{#2-source-#3}{#4}\par\vspace{2pt}\hyperlink{#2-source-#3}{\textit{#5}}}}
-\renewcommand{\EISPage}[3]{\EISflushfn\par\EISreserve{#1}{#2}{#3}\noindent\stepcounter{eisleaf}\edef\useleaf{\noexpand\twinsource{\thispart}{\otherpart}{\arabic{eisleaf}}}\useleaf{#1\\#2, #3}{\partner}\ignorespaces}
-\newcommand{\paper}[5]{\clearpage\thispagestyle{plain}\tgt{#1-#2}{1}{#2. #3}\markboth{#2\quad\partnamehere}{#2\quad\partnamehere}
-\noindent\eislabel{#2}\hfill{\footnotesize\sffamily\hyperlink{contents-#4}{Contents}\quad\hyperlink{\otherpart-#2}{\partner}}\par\nobreak\medskip
-{\raggedright\LARGE\bfseries\color{navy}#3\par}\nobreak\medskip
-{\small\raggedright #5\par}\nobreak\bigskip}
-\newcommand{\startpart}[5]{\clearpage\markboth{}{}\def\thispart{#1}\def\otherpart{#2}\def\partner{#3}\def\partnamehere{#5}\setcounter{eisleaf}{0}\pagenumbering{arabic}\pagestyle{headings}\thispagestyle{empty}\tgt{#1}{0}{Part #4. #5}
-\vspace*{5cm}\noindent\eislabel{PART #4}\par\bigskip\opening{#5}\siderule\bigskip
-\noindent{\Large Gotthold Eisenstein}\par\smallskip\noindent{\large\itshape Mathematical papers, 1844--1852}\par\bigskip}
-\newcommand{\refpage}[2]{\clearpage\thispagestyle{plain}\tgt{#1}{1}{#2}\markboth{#2}{#2}\opening{#2}}
-\newcommand{\gterm}[4]{\par\smallskip\noindent\textbf{#1}\enspace{\scriptsize\sffamily\color{slate}#2}\enspace\textit{#3}\par\nobreak{\small\raggedright\noindent #4\par}}
-\newcommand{\notice}[3]{\par\smallskip\noindent\hyperlink{en-source-#1}{\textbf{#2}}\enspace\hyperlink{orig-source-#1}{\textit{Original}}\enspace #3\par}
+\hypersetup{pdftitle={Gotthold Eisenstein, Mathematical Papers, 1844–1852. AI-transcribed original German, French and Latin texts with an English AI translation},
+pdfsubject={Fifty-four papers from Crelle's journal, the reports of the Berlin academy and Liouville's journal. Generated under the coordination of Floris Alderliefste.},
+pdfauthor={Gotthold Eisenstein},pdfcreator={pdfLaTeX},pdfdisplaydoctitle=true,pdfstartview=FitH}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{1.55em}
+\setlength{\parskip}{1.3pt plus .2pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
 \raggedbottom
-
-
+% Words in the spelling of the time that the rules for German divide wrongly.
+\AtBeginDocument{{\EIShyph{german}\hyphenation{ab-ge-than Ab-thei-lung Ab-thei-lun-gen Al-go-rith-mus An-fangs-wer-the An-fangs-wer-then be-mer-kens-wer-the Be-stand-theil Be-stand-thei-le
+  Be-stand-thei-len be-ur-thei-len be-ur-theilt dar-ge-than dar-thun dar-zu-thun Dop-pel-wer-the Drit-theil Drit-thei-le
+  Ei-gen-thum ei-gen-thüm-lich Ei-gen-thüm-li-che ei-gen-thüm-li-che ei-gen-thüm-li-chen ei-gen-thüm-li-cher ei-gen-thüm-li-ches Ei-gen-thüm-lich-keit Ei-gen-thüm-lich-kei-ten
+  ein-ge-theilt ein-thei-len Ein-thei-lung Ein-thei-lungs-grund Ein-thei-lungs-grun-de er-thei-len er-thei-len-den er-theilt Ge-gen-theil
+  Gei-stes-thä-tig-keit ge-nug-thut Ge-nug-thu-ung ge-nö-thigt ge-theilt Grenz-wer-the Kreis-thei-lung Kreis-thei-lungs-lö-sung Lem-nis-ca-ten-thei-lung
+  mit-ge-theilt mit-ge-theil-te mit-ge-theil-ten mit-thei-le mit-thei-len mit-theil-te Mit-thei-lung mit-zu-thei-len Nicht-thei-ler
+  noth-wen-dig noth-wen-di-ge noth-wen-di-gen noth-wen-di-ger Noth-wen-dig-keit Null-wer-the nö-thi-ge nö-thi-gen Ober-flä-chen-theil
+  Pa-ren-the-se Prim-thei-ler Prim-thei-lern rath-sam Reich-thum satt-hafte stat-thaft un-nö-thig un-nö-thi-ge
+  un-nö-thi-ger un-nö-thi-ger-wei-se un-par-thei-ische un-stat-thaft Ur-thei-le ver-mu-then ver-mu-thet ver-mu-the-te ver-muth-lich
+  Ver-mu-thung ver-thei-len ver-theilt Ver-thei-lung Vor-theil Vor-thei-le vor-theil-haft vor-theil-haf-ter Wer-then
+  Wer-then-paa-re Wer-then-paa-ren Wer-thes Wur-zel-wer-the zu-er-thei-len Zwi-schen-wer-the}}}
 \begin{document}
-\input{eisenstein_about}
-\begingroup\input{eisenstein_original}\clearpage\endgroup
-\begingroup\input{eisenstein_english}\clearpage\endgroup
-\input{eisenstein_reference}
+\frenchspacing
+\input{edition.tex}
+\ReadBegin
+\bookmark[dest=eis-o-E01,level=0]{Part I. AI-transcribed original texts}
+\input{original.tex}
+\ReadEnd
+\renewcommand{\Side}{e}\renewcommand{\OtherSide}{o}\renewcommand{\LangName}{English}\renewcommand{\TwinName}{Original}
+\ReadBegin
+\bookmark[dest=eis-e-E01,level=0]{Part II. English AI translation}
+\input{english.tex}
+\ReadEnd
+\input{appendix.tex}
 \end{document}
