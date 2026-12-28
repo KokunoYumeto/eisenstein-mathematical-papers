@@ -9,7 +9,7 @@ AI models transcribed the German, French and Latin texts and translated them int
 [2612.04506 on Hexagon](https://hexagonmath.org/2612.04506).
 
 The original stands first and the English after it, in the same order. The contents lead to both languages, and a page number of the print in the margin opens the same place in the other language. The appendix has a guide to the notation,
-a glossary with references, a table that says paper by paper what the letters mean, and the list of misprints.
+a glossary with references, a table that says paper by paper what the letters mean, and the list of misprints. The glossary is also here as a table: [glossary.tsv](glossary.tsv).
 
 **New on 24 December 2026.** The first English version was accurate, but often stiff. The running text and the notes are now unstiffened and revoiced: they were translated again from the originals, so that Eisenstein is heard with his own voice,
 and Encke and Richelot with theirs. [Fourteen passages before and after](pdf/Eisenstein_Mathematical_Papers_Before_and_After.pdf) stand side by side with the originals.

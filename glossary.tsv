@@ -1,0 +1,137 @@
+number	original	English	page of the print	works in English, remarks	group
+1	höhere Arithmetik	higher arithmetic	27:80	Smith, Chrystal	Numbers
+2	arithmétique transcendante	higher arithmetic	28:66	Number theory, as Gauss called it. The title of E29 has “transcendental arithmetic” for the French word.	Numbers
+3	Zahlentheorie	number theory	27:83	Dickson I, Dickson II	Numbers
+4	Zahlenlehre	number theory	27:103		Numbers
+5	ganze Zahl	integer	27:86	Smith, Mathews	Numbers
+6	nombre entier	integer	27:75		Numbers
+7	complexe ganze Zahl	complex integer	27:272	Smith, Dickson I	Numbers
+8	entier complexe	complex integer	28:54	Of the form $a+bi$, or $a+b\varrho$ with a cube root of unity $\varrho$, or composed of other roots of unity. Each paper says which.	Numbers
+9	reelle Primzahl	real prime	27:290	Smith, Dickson II	Numbers
+10	complexe Primzahl	complex prime	27:290	Smith, Dickson I	Numbers
+11	relative Primzahlen	relatively prime	27:100	Smith, Mathews	Numbers
+12	premiers entre eux	relatively prime	27:77		Numbers
+13	primäre	primary	27:301	Smith, Mathews	Numbers
+14	primaire	primary	28:62	Singled out among its associates by a congruence, which differs from paper to paper.	Numbers
+15	associirt	associated	27:297	Smith, Mathews. Differing by a factor that is a unit. In E26 and E27 also of forms and solutions.	Numbers
+16	conjugirte	conjugate	28:31	Smith, Mathews	Numbers
+17	Norm	norm	27:272	Smith, Mathews	Numbers
+18	norme	norm	28:53		Numbers
+19	zugeordnete Zahl	paired number	39:257	In E43 and E44: what a number made up of eighth roots of unity becomes when $\omega$ is replaced by $-\omega$. Of forms zugeordnet is “adjoint”.	Numbers
+20	complexe Einheit	complex unit	27:295	Smith, Dickson II	Numbers
+21	unité complexe	complex unit	29:182		Numbers
+22	Wurzel der Einheit	root of unity	27:80	Smith, Dickson I	Numbers
+23	Theiler	divisor	27:86	Smith, Mathews	Numbers
+24	Divisor	divisor	27:322		Numbers
+25	diviseur	divisor	27:76		Numbers
+26	gemeinschaftlicher Theiler	common divisor	27:86	Smith, Mathews	Numbers
+27	diviseur commun	common divisor	28:59		Numbers
+28	Primfactor	prime factor	27:304	Smith, Mathews	Numbers
+29	facteur premier	prime factor	28:60		Numbers
+30	idealer Primfactor	ideal prime factor	39:242	Smith. In Kummer’s sense.	Numbers
+31	Zerfällung der Primzahl	decomposition of the prime	27:275	Into squares, as in $p=a^2+2b^2$, or into complex factors.	Numbers
+32	Congruenz	congruence	27:87	Smith, Mathews	Congruences and reciprocity
+33	congruence	congruence	28:43		Congruences and reciprocity
+34	Modul	modulus	27:93	Smith, Mathews. Of a congruence. Of an elliptic function: see below.	Congruences and reciprocity
+35	Rest	residue	27:101	Smith, Mathews	Congruences and reciprocity
+36	résidu	residue	27:281	Of a congruence.	Congruences and reciprocity
+37	Restensystem	system of residues	27:294	Smith, Mathews	Congruences and reciprocity
+38	système de résidus	system of residues	28:66		Congruences and reciprocity
+39	primitive Wurzel	primitive root	27:86	Smith, Mathews	Congruences and reciprocity
+40	primitive Congruenzwurzel	primitive root	27:87		Congruences and reciprocity
+41	racine primitive	primitive root	27:78		Congruences and reciprocity
+42	Index	index	27:100	Smith, Mathews	Congruences and reciprocity
+43	quadratischer Rest	quadratic residue	27:101	Smith, Mathews	Congruences and reciprocity
+44	cubischer Rest	cubic residue	27:289	Smith, Mathews	Congruences and reciprocity
+45	biquadratischer Rest	biquadratic residue	27:290	Smith, Mathews	Congruences and reciprocity
+46	Nichtrest	nonresidue	35:126	Mathews, Dickson I	Congruences and reciprocity
+47	non-résidu	nonresidue	28:55		Congruences and reciprocity
+48	Potenzrest	power residue	39:262	Mathews	Congruences and reciprocity
+49	cubischer Character	cubic character	27:296	Smith, Mathews	Congruences and reciprocity
+50	biquadratischer Character	biquadratic character	28:225	Smith, Dickson III	Congruences and reciprocity
+51	Reciprocitätsgesetz	reciprocity law	27:289	Mathews, Dickson I	Congruences and reciprocity
+52	loi de réciprocité	reciprocity law	29:177		Congruences and reciprocity
+53	Fundamentaltheorem	fundamental theorem	27:309	Smith, Dickson I	Congruences and reciprocity
+54	théorème fondamental	fundamental theorem	28:53	Gauss’s name for the reciprocity law.	Congruences and reciprocity
+55	Ergänzungssätze	supplementary theorems	28:35	Smith	Congruences and reciprocity
+56	Kreistheilung	cyclotomy	27:88	Mathews, Dickson II. The division of the circle, the subject of Section VII of Gauss’s Disquisitiones arithmeticae.	Congruences and reciprocity
+57	quadratische Form	quadratic form	27:80	Smith, Mathews	Forms
+58	forme quadratique	quadratic form	27:75		Forms
+59	cubische Form	cubic form	27:89	Smith, Mathews	Forms
+60	forme cubique	cubic form	27:75		Forms
+61	ternäre Form	ternary form	27:105	Smith, Dickson II	Forms
+62	formes ternaires	ternary form	27:197		Forms
+63	Form dritten Grades	form of the third degree	28:303		Forms
+64	Determinante	determinant	27:80	Smith, Mathews	Forms
+65	déterminant	determinant	27:76		Forms
+66	regelmäßige Determinante	regular determinant	27:87	Smith, Mathews. Gauss’s term: the classes of the principal genus form a single period.	Forms
+67	determinirende Form	determining form	27:89	The quadratic form made from the coefficients of a cubic form, today its Hessian.	Forms
+68	Classe	class	27:87	Smith, Mathews	Forms
+69	classe	class	27:75		Forms
+70	Hauptclasse	principal class	27:99	Smith, Mathews	Forms
+71	Geschlecht	genus	B1852:371	Smith, Mathews	Forms
+72	Genus	genus	27:87		Forms
+73	genre	genus	27:76		Forms
+74	Ordnung	order	27:93	Smith, Mathews	Forms
+75	ordre	order	27:76		Forms
+76	eigentlich primitive	properly primitive	27:87	Smith, Mathews	Forms
+77	uneigentlich primitive	improperly primitive	27:87	Smith, Mathews	Forms
+78	aequivalente Formen	equivalent forms	27:91	Smith, Mathews	Forms
+79	formes cubiques équivalentes	equivalent cubic forms	27:75	Dickson III	Forms
+80	Substitution	substitution	27:90	Smith, Mathews	Forms
+81	substitution	substitution	27:75		Forms
+82	reducirte Form	reduced form	28:334	Smith, Mathews	Forms
+83	zugeordnete Form	adjoint form	35:118	Dickson III	Forms
+84	forme adjointe	adjoint form	L17:474		Forms
+85	Formensystem	coefficient system	35:118	The nine numbers that make up a ternary form, today its matrix.	Forms
+86	associirte Formen	associated forms	28:315		Forms
+87	Zusammensetzung	composition	27:98	Smith, Mathews	Forms
+88	Triplication	triplication	27:87	Dickson II, Dickson III	Forms
+89	Darstellung	representation	27:274	Smith, Mathews	Forms
+90	représentation	representation	35:368		Forms
+91	Regulator	regulator	28:313		Forms
+92	Gitterpunct	lattice point	28:247	Dickson I, Dickson II	Forms
+93	ganze Function	polynomial	27:81		Equations and functions
+94	fonction entière	polynomial	28:39	Then called an integral function.	Equations and functions
+95	rationale Function	rational function	30:208	Whittaker–Watson, Chrystal	Equations and functions
+96	Gleichung	equation	27:80	Chrystal, Mathews	Equations and functions
+97	équation	equation	27:75		Equations and functions
+98	irreductibel	irreducible	39:164	Chrystal, Mathews	Equations and functions
+99	Irreductibilität	irreducibility	39:162	Chrystal, Mathews	Equations and functions
+100	Potenzsumme	power sum	28:297		Equations and functions
+101	Functionaldeterminante	functional determinant	29:39		Equations and functions
+102	Partialbrüche	partial fractions	32:60	Chrystal	Equations and functions
+103	Kettenbruch	continued fraction	27:318	Smith, Mathews	Equations and functions
+104	fraction continue	continued fraction	27:78		Equations and functions
+105	Wurzelgröße	radical	27:278	Chrystal, Mathews	Equations and functions
+106	Binomischer Lehrsatz	binomial theorem	27:293	Chrystal, Mathews	Equations and functions
+107	polynomischer Lehrsatz	multinomial theorem	27:301	Chrystal	Equations and functions
+108	Generalnenner	common denominator	28:353		Equations and functions
+109	Horizontalreihe	row	27:299	Chrystal, Mathews	Equations and functions
+110	Verticalreihe	column	28:328	Chrystal, Mathews	Equations and functions
+111	unendliche Reihe	infinite series	28:47	Whittaker–Watson, Chrystal	Series and products
+112	série infinie	infinite series	27:194		Series and products
+113	allgemeines Glied	general term	27:87	Whittaker–Watson, Chrystal	Series and products
+114	steigenden Potenzen	ascending powers	32:61	Whittaker–Watson, Chrystal	Series and products
+115	unendliches Product	infinite product	27:185	Whittaker–Watson, Chrystal	Series and products
+116	Doppelproduct	double product	27:185		Series and products
+117	Doppelreihe	double series	27:271	Whittaker–Watson, Chrystal	Series and products
+118	Partialproduct	partial product	35:232		Series and products
+119	Partialreihe	partial series	27:294		Series and products
+120	Convergenz	convergence	28:51	Whittaker–Watson, Chrystal	Series and products
+121	Differentialgleichung	differential equation	27:187	Whittaker–Watson, Chrystal	Series and products
+122	Umkehrung	inversion	30:210	Whittaker–Watson, Chrystal	Series and products
+123	elliptische Functionen	elliptic functions	27:185	Whittaker–Watson	Elliptic functions
+124	fonctions elliptiques	elliptic functions	27:78		Elliptic functions
+125	Abelschen Transcendenten	Abelian transcendental functions	27:311		Elliptic functions
+126	Modul	modulus	27:93	Whittaker–Watson, Chrystal. Of the elliptic functions, the $k$ in $\sqrt{(1-x^2)(1-k^2x^2)}$.	Elliptic functions
+127	lemniscatische Functionen	lemniscate functions	35:175	Whittaker–Watson	Elliptic functions
+128	Theilung der ganzen Lemniscate	division of the whole lemniscate	39:163		Elliptic functions
+129	Additionstheorem	addition theorem	32:59	Whittaker–Watson, Chrystal	Elliptic functions
+130	Multiplicationsformel	multiplication formula	30:187	Whittaker–Watson	Elliptic functions
+131	Transformationsformel	transformation formula	30:209		Elliptic functions
+132	Modulargleichung	modular equation	30:210		Elliptic functions
+133	cyclische Function	cyclic function	39:239		Elliptic functions
+134	cyclische Verbindung	cyclic expression	39:239	In E43 and E44: a polynomial in the roots that only takes on a root of unity as a factor when every root is replaced by the next.	Elliptic functions
+135	analytischer Modul	analytic modulus	27:190	Of a complex number, today its absolute value.	Elliptic functions
+136	Kreisfunctionen	circular functions	27:86	Whittaker–Watson, Chrystal	Elliptic functions
