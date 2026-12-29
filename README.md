@@ -8,6 +8,8 @@ AI models transcribed the German, French and Latin texts and translated them int
 **Reader, 24 December 2026:** [PDF](pdf/Eisenstein_Mathematical_Papers_Original_and_English.pdf) (1,113 pages) · [LaTeX source](tex/). The edition is also
 [2612.04506 on Hexagon](https://hexagonmath.org/2612.04506).
 
+**For the phone:** [read](https://kokunoyumeto.github.io/mathematical-classics-epub/books/Eisenstein_Mathematical_Papers_original_and_English.epub) (EPUB, 2.5 MB) · [to be read aloud](https://kokunoyumeto.github.io/mathematical-classics-epub/books/Eisenstein_Mathematical_Papers_English_to_listen_to.epub) · [all books for the phone](https://kokunoyumeto.github.io/mathematical-classics-epub/)
+
 The original stands first and the English after it, in the same order. The contents lead to both languages, and a page number of the print in the margin opens the same place in the other language. The appendix has a guide to the notation,
 a glossary with references, a table that says paper by paper what the letters mean, and the list of misprints. The glossary is also here as a table: [glossary.tsv](glossary.tsv).
 
